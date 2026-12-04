@@ -185,7 +185,7 @@
       <div class="field">
         <div class="field-label">Получатель:</div>
         <div class="field-value">
-          Оплата проезда в троллейбусе, гар. номер 24 (билет на одну поездку: 1.15 руб)<br>
+          Оплата проезда в троллейбусе, гар. номер <span id="garage-number">24</span> (билет на одну поездку: 1.15 руб)<br>
           г. Брест<br>
           КУП Брестский общественный транспорт
         </div>
@@ -208,7 +208,7 @@
 
       <div class="field">
         <div class="field-label">Цена:</div>
-        <div class="field-value">1.05 бел. руб.</div>
+        <div class="field-value">1.15 бел. руб.</div>
       </div>
     </div>
   </main>
@@ -239,6 +239,21 @@
   // Подставляем значения в HTML
   document.getElementById('active-from').textContent = formatDateTime(activeFrom);
   document.getElementById('active-until').textContent = formatDateTime(activeUntil);
+
+  // Подстановка гаражного номера из URL (?gar=24 или #24 или /24)
+  const params = new URLSearchParams(window.location.search);
+  const queryGarage = params.get('gar') || params.get('garage');
+  const hashGarage = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const lastPathPart = pathParts.length > 1 ? decodeURIComponent(pathParts[pathParts.length - 1]) : '';
+  const rawGarage = (queryGarage || hashGarage || (/^[A-Za-z0-9_-]+$/.test(lastPathPart) && !lastPathPart.endsWith('.html') ? lastPathPart : '')).trim();
+
+  if (rawGarage) {
+    const safeGarage = rawGarage.replace(/[^A-Za-z0-9_-]/g, '');
+    if (safeGarage) {
+      document.getElementById('garage-number').textContent = safeGarage;
+    }
+  }
 </script>
 </body>
 </html>
