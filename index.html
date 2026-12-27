@@ -234,7 +234,7 @@
   const activeFrom = new Date(now.getTime() - 10 * 60 * 1000);
 
   // Время "Активен с" плюс 1 час (60 минут)
-  const activeUntil = new Date(activeFrom.getTime() + 60 * 60 * 1000);
+  const activeUntil = new Date(activeFrom.getTime() + 105 * 60 * 1000);
 
   // Подставляем значения в HTML
   document.getElementById('active-from').textContent = formatDateTime(activeFrom);
